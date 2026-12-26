@@ -1,6 +1,8 @@
-# Hybrid Input development
+Hybrid Input development
+========================
 
-## Building the DLL
+Building the DLL
+----------------
 
 On Linux or WSL, install Make, `curl`, `sha256sum`, `tar`, `gzip` and
 the mingw-w64 C and C++ compilers for 64-bit Windows. From the
@@ -28,12 +30,13 @@ The build produces `native/build/dinput8.dll` and
 `native/build/MinHook-LICENSE.txt`. Include the license whenever you
 distribute the DLL.
 
-## Packaging and releases
+Packaging and releases
+----------------------
 
 Install `zip` alongside the build tools above. From the repository root,
 run `make -C native dist` to build the DLL and package it with the INI,
 scripts and MinHook license. Install `dist/HybridInput-dev.zip` using
-the [installation instructions](../README.md#installation-windows-dx12)
+the [installation instructions](../README.md#installation)
 starting at step 2.
 
 For a versioned archive, run `make -C native dist VERSION=v1.0.0`.
@@ -43,7 +46,8 @@ To publish manually, draft a new release on GitHub. Select or create
 the matching tag (e.g. `v1.0.0`) at the commit you built, attach
 `dist/HybridInput-v1.0.0.zip`, add release notes and publish.
 
-## Native settings
+Native settings
+---------------
 
 Edit `hybridinput.ini` next to `dinput8.dll`, then restart the game.
 
@@ -60,7 +64,8 @@ native fixes but leaves logging and the scripts alone. To disable just
 the script overrides, set `HybridInput_Enabled` to `false` in the
 [script settings](#script-settings).
 
-## Native mouse camera fix
+Native mouse camera fix
+-----------------------
 
 The game resets all input actions when it detects a device change.
 Holding a stick and moving the mouse can trigger two resets per frame,
@@ -73,7 +78,8 @@ mouse input can switch modes normally. See
 With `Log=1`, look for `InputManager::ProcessInput: MH_EnableHook: MH_OK` in
 `hybridinput.log` to confirm the camera hook was enabled.
 
-## Steam Controller and XInput
+Steam Controller and XInput
+---------------------------
 
 The Steam DX12 executable imports `DINPUT8.dll` at startup. With
 `Enabled=1` and `ForceXInput=1` (the defaults), the proxy changes the
@@ -96,7 +102,8 @@ turning the camera. Restore **Right Joystick**, check that horizontal
 inversion and a large inner deadzone take effect, then restore your
 usual layout. Confirm mouse aiming still works while walking.
 
-## Script settings
+Script settings
+---------------
 
 Edit `mods/modHybridInput/content/scripts/local/hybridInputSettings.ws`,
 then restart the game.
@@ -116,7 +123,8 @@ With `HybridInput_KeepMenuCursor` on, menus that request a cursor show it
 while the last device is `keyboardmouse`. Turning it off always hides
 the menu cursor while the script overrides are enabled.
 
-## Script overrides
+Script overrides
+----------------
 
 In 5.x, `LockControlScheme` uses `1` for gamepad and `2` for
 keyboard/mouse, the opposite of older guides.
@@ -151,7 +159,8 @@ Instead, the mod patches the script functions that use the device state:
 - **Gameplay:** `IsPCModeEnabled` always returns false so targeting,
   lock-on switching and vehicles stay controller-style.
 
-## Limitations and behavior
+Limitations and behavior
+------------------------
 
 - Gameplay checks that call `LastUsedPCInput()` directly (sprint, horse
   call, alternate sign casting) aren't patched. They mostly run on a
